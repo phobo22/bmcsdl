@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhập điểm sinh viên</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <h2 class="text-center">Nhập điểm cho sinh viên {{ sv_id }}</h2>
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Mã học phần</label>
+                <input type="text" name="mahp" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Điểm</label>
+                <input type="number" step="0.1" name="score" class="form-control" required>
+            </div>
+            <input type="hidden" name="lop_id" value="{{ lop_id }}">
+            <button type="submit" class="btn btn-success w-100">Lưu điểm</button>
+        </form>
+        <a href="/students?lop_id={{ lop_id }}" class="btn btn-secondary mt-3">Quay lại</a>
+    </div>
+</body>
+</html>
